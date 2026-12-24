@@ -148,6 +148,39 @@ h2{font-size:clamp(1.9rem,4.6vw,2.9rem); margin-bottom:16px}
 .brain-core .corelbl{font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--ivory); font-weight:600; text-shadow:0 2px 12px rgba(10,8,18,.9); white-space:nowrap}
 @keyframes coreglow{0%,100%{filter:drop-shadow(0 0 14px rgba(27,140,242,.75))}50%{filter:drop-shadow(0 0 34px rgba(127,224,255,.95))}}
 
+/* ownership: brain graph + film */
+.owngrid{display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(36px,6vw,64px); align-items:center}
+.owngrid.film{grid-template-columns:1.25fr .75fr}
+.owngrid h2{margin-bottom:20px}
+.owngrid .lead+.lead{margin-top:18px}
+.owngrid .lead b{color:var(--ivory); font-weight:600}
+.graphimg{aspect-ratio:1/1; background:#1e1e1e}
+.owngrid .imgcap{text-align:left; color:var(--ivory); font-size:1.02rem}
+.ownlist{list-style:none; margin-top:28px; display:flex; flex-direction:column; gap:18px}
+.ownlist li{display:flex; gap:14px; color:var(--mist); font-size:1.08rem; line-height:1.55}
+.ownlist b{color:var(--ivory); font-weight:600}
+.ownlist .mk{flex:none; width:24px; height:24px; border-radius:50%; background:rgba(168,85,247,.25); color:var(--violet-pale);
+  display:flex; align-items:center; justify-content:center; font-size:.76rem; font-weight:700; margin-top:3px}
+.owncta{margin-top:34px}
+.owncta .btn{text-align:center}
+.filmframe{position:relative; width:100%; max-width:330px; margin:0 auto; padding:2px; border-radius:30px;
+  background:linear-gradient(160deg,#F0E1FF,#A855F7 40%,#7C3AED);
+  box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 70px rgba(124,58,237,.3)}
+.filmframe video{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:28px; background:#000; cursor:pointer}
+.film-play{position:absolute; inset:2px; z-index:3; border:0; border-radius:28px; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  background:linear-gradient(180deg,rgba(10,8,18,.08),rgba(10,8,18,.58)); color:var(--ivory);
+  font:600 13px/1 'Inter',sans-serif; letter-spacing:.14em; text-transform:uppercase; transition:background .3s}
+.film-play .ring{width:82px; height:82px; border-radius:50%; display:grid; place-items:center; padding-left:6px; font-size:28px;
+  background:rgba(10,8,18,.62); border:2px solid rgba(255,255,255,.38);
+  box-shadow:0 0 0 10px rgba(168,85,247,.22), 0 18px 40px rgba(0,0,0,.45); transition:transform .35s var(--ease)}
+.film-play:hover .ring{transform:scale(1.07)}
+.film-play .lab{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.film-pause{position:absolute; left:50%; bottom:18px; transform:translateX(-50%); z-index:3; white-space:nowrap; cursor:pointer;
+  font:600 13px/1 'Inter',sans-serif; letter-spacing:.08em; color:var(--ivory); background:rgba(10,8,18,.72);
+  border:1px solid rgba(255,255,255,.16); border-radius:50px; padding:12px 18px}
+.film-play[hidden],.film-pause[hidden]{display:none}
+
 /* chat mockup */
 .chatwrap{max-width:640px; margin:0 auto}
 .chatcard{background:linear-gradient(180deg,var(--carbon),var(--carbon-2));
@@ -269,6 +302,8 @@ footer .disc{max-width:640px; margin:14px auto 0; font-size:.72rem; color:#4d485
   .pc{grid-template-columns:1fr}
   .notes{grid-template-columns:1fr}
   .whatgrid{grid-template-columns:1fr}
+  .owngrid,.owngrid.film{grid-template-columns:1fr}
+  .owngrid:not(.film) > :first-child{order:2}
   .biogrid{grid-template-columns:1fr}
   .bioimg{margin:0 auto; width:100%}
 }
@@ -427,6 +462,54 @@ footer .disc{max-width:640px; margin:14px auto 0; font-size:.72rem; color:#4d485
           </g>
         </svg>
         <div class="brain-core"><span class="flame"></span><span class="corelbl">Your AI Brain</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOU OWN IT -->
+<section id="own-it">
+  <div class="wrap">
+    <div class="owngrid">
+      <div class="rv">
+        <div class="graphimg imgframe">
+          <img src="/media/webinar-brain-graph.webp" width="1000" height="1000" alt="The real file map of The Purple Crystal: thousands of dots, one for each file, with brighter clusters where the work connects" loading="lazy"/>
+        </div>
+        <p class="imgcap">The Purple Crystal from the inside. Every dot is a file, saved on our own computer.</p>
+      </div>
+      <div>
+        <div class="eyebrow rv">Who owns it</div>
+        <h2 class="rv">You own this.<br/>Nobody else does.</h2>
+        <p class="lead rv">Not Google. Not Apple. Not the company that makes the AI.</p>
+        <p class="lead rv">Your <span class="brain">AI Brain</span> is a set of files on your computer. The AI reads them when you ask it to work. <b>You rent the AI. You own the brain.</b></p>
+        <p class="lead rv">If a better AI comes out next year, point it at the same files. It picks up where you left off, and you never start over.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- START IT RIGHT -->
+<section id="start-right">
+  <div class="wrap">
+    <div class="owngrid film">
+      <div>
+        <div class="eyebrow rv">Why the setup matters</div>
+        <h2 class="rv">Set it up right from the beginning.</h2>
+        <p class="lead rv">Everything you add later sits on top of how you start. Get the first hour right and the brain stays organized as it grows. Get it wrong and you end up with a pile of files nobody can use, including the AI.</p>
+        <ul class="ownlist">
+          <li class="rv"><span class="mk">1</span><span><b>One home for everything.</b> Your work, your voice and your goals live in one place, not in fifty old chats.</span></li>
+          <li class="rv"><span class="mk">2</span><span><b>A clear structure.</b> The AI knows where to look, so it finds the right thing instead of guessing.</span></li>
+          <li class="rv"><span class="mk">3</span><span><b>Your rules from day one.</b> You decide what it knows and what it never does without asking you.</span></li>
+        </ul>
+        <div class="owncta rv"><a class="btn js-pay" href="#offer">Save my seat — $27</a></div>
+      </div>
+      <div class="rv">
+        <div class="filmframe">
+          <video id="brainFilm" src="/media/truth-video.mp4" poster="/media/truth-poster.jpg" preload="none" playsinline></video>
+          <button class="film-play" id="filmPlay" type="button" aria-label="Play the video, with sound"><span class="ring" aria-hidden="true">▶</span><span class="lab">Play · sound on</span></button>
+          <button class="film-pause" id="filmPause" type="button" hidden>Pause</button>
+        </div>
+        <p class="imgcap" style="text-align:center">“Think once, build forever.”</p>
       </div>
     </div>
   </div>
@@ -593,6 +676,32 @@ footer .disc{max-width:640px; margin:14px auto 0; font-size:.72rem; color:#4d485
       if (!open){ qa.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
     });
   });
+
+  // brain film: waits on its poster, plays with sound on tap, pauses when scrolled away
+  (function(){
+    var v = document.getElementById('brainFilm'), play = document.getElementById('filmPlay'), pause = document.getElementById('filmPause');
+    var started = false, away = false;
+    function idle(){ started = false; away = false; play.hidden = false; pause.hidden = true; }
+    function start(){
+      started = true; v.muted = false; v.currentTime = 0;
+      v.play().then(function(){
+        play.hidden = true; pause.hidden = false;
+        if (typeof gtag === 'function') gtag('event', 'truth_video_play', {page:'ai-brain-webinar'});
+      }).catch(idle);
+    }
+    function toggle(){ if (!started) return start(); if (v.paused) v.play().catch(function(){}); else v.pause(); }
+    play.addEventListener('click', start);
+    pause.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    v.addEventListener('play', function(){ pause.textContent = 'Pause'; });
+    v.addEventListener('pause', function(){ if (!v.ended) pause.textContent = 'Resume'; });
+    v.addEventListener('ended', function(){ idle(); v.load(); });
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (!started) return;
+      if (!e.isIntersecting && !v.paused){ v.pause(); away = true; }
+      else if (e.isIntersecting && away){ away = false; v.play().catch(function(){}); }
+    }); }, {threshold:.2}).observe(v);
+  })();
 
   // reveal on scroll
   var io = new IntersectionObserver(function(es){
